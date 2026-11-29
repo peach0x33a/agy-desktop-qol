@@ -215,7 +215,9 @@ test('injected scripts include key repeat guard, res.ok check, X-QoL-Token heade
   assert.ok(escJs.includes('[role="alertdialog"]'));
   assert.ok(escJs.includes('.agy-overlay'));
   assert.ok(escJs.includes('[data-select-popup]'));
+  assert.ok(escJs.includes('[data-popover-popup]'));
   assert.ok(escJs.includes('[data-hover-card-popup]'));
+  assert.ok(escJs.includes('aux-pane-floating-composer-host'));
   assert.ok(escJs.includes('[data-bottom-sheet-popup]:not([data-closed])'));
   assert.ok(escJs.includes('button[data-testid="input-cancel-button"]'));
   assert.ok(!escJs.includes('[data-base-ui-portal]'));
@@ -231,6 +233,7 @@ test('injected scripts include key repeat guard, res.ok check, X-QoL-Token heade
   assert.ok(CLEAN_INPUT_CSS.includes('.agy-overlay'));
   assert.ok(CLEAN_INPUT_CSS.includes('[role="alertdialog"]'));
   assert.ok(CLEAN_INPUT_CSS.includes('[data-select-popup]'));
+  assert.ok(CLEAN_INPUT_CSS.includes('[data-popover-popup]'));
   assert.ok(CLEAN_INPUT_CSS.includes('[data-hover-card-popup]'));
   assert.ok(CLEAN_INPUT_CSS.includes('[data-peek-surface]::after'));
   assert.ok(CLEAN_INPUT_CSS.includes('tiling-splitter'));
@@ -258,6 +261,7 @@ test('injected scripts include key repeat guard, res.ok check, X-QoL-Token heade
   assert.ok(statsJs.includes('formatTtft(d.lastTtftMs)'));
   assert.ok(statsJs.includes('formatTtft(d.avgTtftMs)'));
   assert.ok(statsJs.includes('sidePanelV2/setContent'));
+  assert.ok(statsJs.includes('aux-pane-floating-composer-host'));
   assert.ok(statsJs.includes('sidePanel/setSidePanelOpen'));
 
   const uiInjectJs = buildInjectJS('agy-clean-ui', CLEAN_INPUT_CSS, UI_STYLE_VERSION);

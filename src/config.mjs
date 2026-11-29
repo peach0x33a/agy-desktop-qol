@@ -47,9 +47,9 @@ export const DEFAULT_CDP_PORT = normalizePort(process.env.AGY_CDP_PORT, 9222);
 export const PREFERRED_STATS_PORT = normalizePort(process.env.AGY_STATS_PORT, 9223);
 export const WALLPAPER_STYLE_ID = 'agy-custom-wallpaper';
 export const UI_STYLE_ID = 'agy-clean-ui';
-export const STATS_BAR_VERSION = 5;
-export const UI_STYLE_VERSION = 4;
-export const ESC_CANCEL_VERSION = 3;
+export const STATS_BAR_VERSION = 6;
+export const UI_STYLE_VERSION = 5;
+export const ESC_CANCEL_VERSION = 4;
 
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 

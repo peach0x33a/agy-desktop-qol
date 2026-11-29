@@ -160,7 +160,11 @@ export function buildStatsBarInjectJS(
     };
 
     const ensureBar = () => {
-      const composer = document.querySelector('.surface-composer');
+      const allComposers = [...document.querySelectorAll('.surface-composer')];
+      const composer =
+        allComposers.find((el) => !el.closest('[data-testid="aux-pane-floating-composer-host"]')) ||
+        allComposers[0] ||
+        null;
       if (!composer || !composer.parentElement) return null;
       let bar = document.getElementById('agy-stats-bar');
       if (!bar) {
@@ -550,6 +554,7 @@ export const CLEAN_INPUT_CSS = `
   [role="alertdialog"],
   [role="menu"],
   [data-select-popup],
+  [data-popover-popup],
   [data-hover-card-popup],
   [data-radix-popper-content-wrapper] > * {
     border: 1px solid light-dark(rgba(10, 10, 12, 0.12), rgba(255, 255, 255, 0.14)) !important;
@@ -662,13 +667,22 @@ export function buildEscCancelInjectJS(lang = 'zh') {
 
     window.__agyEscCancelHandler = (e) => {
       if (e.key !== 'Escape' || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-      const blocking = [...document.querySelectorAll('[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], .agy-overlay, [data-select-popup], [data-hover-card-popup], [data-bottom-sheet-popup]:not([data-closed]), [data-radix-popper-content-wrapper]')].some((el) => {
+      const blocking = [...document.querySelectorAll('[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], .agy-overlay, [data-select-popup], [data-popover-popup], [data-hover-card-popup], [data-bottom-sheet-popup]:not([data-closed]), [data-radix-popper-content-wrapper]')].some((el) => {
         if ((el.getAttribute('aria-label') || '').startsWith('Typeahead')) return false;
         const r = el.getBoundingClientRect();
         return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
       });
       if (blocking) return;
-      const composer = document.querySelector('.surface-composer');
+      const allComposers = [...document.querySelectorAll('.surface-composer')];
+      const isVisible = (el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+      };
+      const composer =
+        allComposers.find((el) => isVisible(el) && !el.closest('[data-testid="aux-pane-floating-composer-host"]')) ||
+        allComposers.find(isVisible) ||
+        allComposers[0] ||
+        null;
       if (!composer) return;
       const btn = composer.querySelector('button[data-testid="input-cancel-button"], button[data-tooltip-id="input-send-button-cancel-tooltip"]') ||
         [...composer.querySelectorAll('button')].find((b) => /cancel|stop|取消|停止/i.test((b.getAttribute('aria-label') || '') + ' ' + (b.getAttribute('data-tooltip-id') || '')));
