@@ -548,6 +548,7 @@ export const CLEAN_INPUT_CSS = `
   }
   .surface-composer,
   .agy-user-bubble,
+  .agy-takeover-card,
   .agy-overlay,
   .surface-glass,
   [role="dialog"],
@@ -569,7 +570,7 @@ export const CLEAN_INPUT_CSS = `
   .surface-composer > .surface-composer-card {
     border: 0 !important;
   }
-  .surface-composer > :not(.surface-composer-card, .voice-glow-ring, [hidden], [class*="grid-rows-[0fr]"]) ~ .surface-composer-card {
+  .surface-composer > :not(.surface-composer-card, .voice-glow-ring, [hidden], [class*="grid-rows-[0fr]"], .agy-floating-composer-shelf-wrap:not([data-open="true"])) ~ .surface-composer-card {
     border-top-left-radius: 0 !important;
     border-top-right-radius: 0 !important;
     border-top: 1px solid var(--card-border, light-dark(rgba(10, 10, 12, 0.08), rgba(255, 255, 255, 0.08))) !important;

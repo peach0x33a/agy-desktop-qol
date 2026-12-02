@@ -226,10 +226,11 @@ test('injected scripts include key repeat guard, res.ok check, X-QoL-Token heade
   assert.ok(CLEAN_INPUT_CSS.includes('border: 0 !important;'));
   assert.ok(
     CLEAN_INPUT_CSS.includes(
-      '.surface-composer > :not(.surface-composer-card, .voice-glow-ring, [hidden], [class*="grid-rows-[0fr]"]) ~ .surface-composer-card'
+      '.surface-composer > :not(.surface-composer-card, .voice-glow-ring, [hidden], [class*="grid-rows-[0fr]"], .agy-floating-composer-shelf-wrap:not([data-open="true"])) ~ .surface-composer-card'
     )
   );
   assert.ok(CLEAN_INPUT_CSS.includes('.surface-composer:focus-within'));
+  assert.ok(CLEAN_INPUT_CSS.includes('.agy-takeover-card'));
   assert.ok(CLEAN_INPUT_CSS.includes('.agy-overlay'));
   assert.ok(CLEAN_INPUT_CSS.includes('[role="alertdialog"]'));
   assert.ok(CLEAN_INPUT_CSS.includes('[data-select-popup]'));
